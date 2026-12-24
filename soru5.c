@@ -9,7 +9,6 @@ int main() {
     printf("Sifreli metin giriniz: ");
     fgets(giris, sizeof(giris), stdin);
 
-    // 1. Adim: Rakamlari ve ozel karakterleri sil, sadece harfleri al
     int temizLen = 0;
     for (int i = 0; giris[i] != '\0'; i++) {
         char c = giris[i];
@@ -20,13 +19,11 @@ int main() {
     }
     temiz[temizLen] = '\0';
 
-    // 2. Adim: Kalan harfleri sondan basa dogru ters cevir
     for (int i = 0; i < temizLen; i++) {
         ters[i] = temiz[temizLen - 1 - i];
     }
     ters[temizLen] = '\0';
 
-    // 3. Adim: Her harfi alfabede bir onceki harfe donustur
     for (int i = 0; i < temizLen; i++) {
         char c = ters[i];
         if (c == 'a') {
