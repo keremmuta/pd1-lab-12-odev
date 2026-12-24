@@ -7,7 +7,6 @@ int main() {
     printf("String giriniz: ");
     fgets(str, sizeof(str), stdin);
 
-    // Satir sonu karakterini temizle ve metnin uzunlugunu bul
     int uzunluk = 0;
     while (str[uzunluk] != '\0') {
         if (str[uzunluk] == '\n') {
@@ -17,7 +16,6 @@ int main() {
         uzunluk++;
     }
 
-    // 1. Asama: Her farkli karakterin kac kez gectigini ilk gorulme sirasina gore say
     char benzersiz[105];
     int frekans[105];
     int farkliSayisi = 0;
@@ -40,7 +38,6 @@ int main() {
         }
     }
 
-    // En fazla tekrar eden karakteri bul (esitlikte ilk gorulen secilir)
     char enCokKarakter = '\0';
     int enCokTekrar = 0;
     if (farkliSayisi > 0) {
@@ -54,7 +51,6 @@ int main() {
         }
     }
 
-    // 2. Asama: Art arda tekrar eden karakterleri sikistir (ornek: aaa -> a3)
     int sIdx = 0;
     int i = 0;
     while (i < uzunluk) {
@@ -68,7 +64,6 @@ int main() {
         sikistirilmis[sIdx] = mevcut;
         sIdx++;
 
-        // Tekrar sayisi 9'dan buyuk olabilecegi icin sayiyi basamaklarina ayirip yaziyoruz
         char basamaklar[12];
         int bSayisi = 0;
         int gecici = sayac;
