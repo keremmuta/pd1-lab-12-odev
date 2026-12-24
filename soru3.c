@@ -1,6 +1,5 @@
 #include <stdio.h>
 
-// String uzunlugunu bulan yardimci fonksiyon
 int uzunlukBul(const char s[]) {
     int i = 0;
     while (s[i] != '\0' && s[i] != '\n') {
@@ -22,7 +21,6 @@ int main() {
     int len2 = uzunlukBul(s2);
     s2[len2] = '\0';
 
-    // 1. Ayni indekslerdeki esit karakterleri say
     int minLen = (len1 < len2) ? len1 : len2;
     int maxLen = (len1 > len2) ? len1 : len2;
     int eslesen = 0;
@@ -33,13 +31,11 @@ int main() {
         }
     }
 
-    // Iki string tamamen ayni mi kontrolu
     int ayniMi = 0;
     if (len1 == len2 && eslesen == len1) {
         ayniMi = 1;
     }
 
-    // 2. Ikinci string birinci string icinde geciyor mu (alt string arama)
     int baslangicIndeksi = -1;
     if (len2 <= len1) {
         for (int i = 0; i <= len1 - len2; i++) {
@@ -50,7 +46,6 @@ int main() {
                     break;
                 }
             }
-            // Ilk eslesmeyi buldugumuz anda donguden cikiyoruz
             if (eslesti == 1) {
                 baslangicIndeksi = i;
                 break;
@@ -58,7 +53,6 @@ int main() {
         }
     }
 
-    // 3. Benzerlik oranini hesapla
     double benzerlik = 100.0;
     if (maxLen > 0) {
         benzerlik = ((double)eslesen / maxLen) * 100.0;
