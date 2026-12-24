@@ -1,6 +1,5 @@
 #include <stdio.h>
 
-// Iki kelimeyi alfabetik olarak karsilastiran fonksiyon (strcmp mantigi)
 int kelimeKarsilastir(const char a[], const char b[]) {
     int i = 0;
     while (a[i] != '\0' && b[i] != '\0') {
@@ -12,7 +11,6 @@ int kelimeKarsilastir(const char a[], const char b[]) {
     return a[i] - b[i];
 }
 
-// Bir kelimeyi baska bir diziye kopyalayan fonksiyon (strcpy mantigi)
 void kelimeKopyala(char hedef[], const char kaynak[]) {
     int i = 0;
     while (kaynak[i] != '\0') {
@@ -31,7 +29,6 @@ int main() {
     printf("Metin giriniz: ");
     fgets(metin, sizeof(metin), stdin);
 
-    // 1. Metni kelimelere ayir ve harfleri kucult
     int toplamKelime = 0;
     int harfIdx = 0;
 
@@ -53,13 +50,11 @@ int main() {
             harfIdx = 0;
         }
     }
-    // Son kelimeyi de listeye ekle
     if (harfIdx > 0) {
         kelimeler[toplamKelime][harfIdx] = '\0';
         toplamKelime++;
     }
 
-    // 2. Farkli kelimeleri ve tekrar sayilarini bul
     int farkliSayisi = 0;
     for (int i = 0; i < toplamKelime; i++) {
         int indeks = -1;
@@ -79,7 +74,6 @@ int main() {
         }
     }
 
-    // 3. Farkli kelimeleri alfabetik siraya gore sirala (Bubble Sort)
     for (int i = 0; i < farkliSayisi - 1; i++) {
         for (int j = 0; j < farkliSayisi - i - 1; j++) {
             if (kelimeKarsilastir(benzersiz[j], benzersiz[j + 1]) > 0) {
@@ -95,7 +89,6 @@ int main() {
         }
     }
 
-    // 4. En sik kullanilan kelimeyi bul (liste alfabetik oldugu icin esitlikte once gelen kalir)
     int maxFrekans = 0;
     int maxIdx = 0;
     if (farkliSayisi > 0) {
